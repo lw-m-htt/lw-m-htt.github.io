@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Min Htet — System Engineer | Microsoft 365 & Hybrid Infrastructure</title>
+  <meta name="description" content="Portfolio of La Min Htet, System Engineer specializing in Microsoft 365, Entra ID, Intune, Active Directory, hybrid Windows Server, and enterprise networking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0078d4',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fixed 3D WebGL background */
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient gradient orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.32;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .dark .ambient-orb {
+      opacity: 0.28;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(35px, -28px, 0) scale(1.08); }
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.66);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 18px 40px -15px rgba(2, 6, 23, 0.65);
+    }
+
+    /* 3D Tilt Cards with cursor spotlight */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 60%
+      );
+    }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+    .tilt-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Portrait 3D floating orbit */
+    .portrait-ring {
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .float-slow {
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Gradient text shimmer */
+    .gradient-text {
+      background: linear-gradient(120deg, #0078d4 0%, #0ea5e9 45%, #6366f1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .dark .gradient-text {
+      background: linear-gradient(120deg, #38bdf8 0%, #60a5fa 45%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Reduced motion override */
+    .reduce-motion .portrait-ring,
+    .reduce-motion .float-slow,
+    .reduce-motion .ambient-orb {
+      animation: none !important;
+    }
+    .reduce-motion .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .reduce-motion .tilt-card {
+      transform: none !important;
+    }
+
+    /* Typing cursor blink */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: currentColor;
+      vertical-align: -0.15em;
+      margin-left: 3px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Active nav indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0078d4, #38bdf8);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link.active {
+      color: #0078d4;
+      font-weight: 600;
+    }
+    .dark .nav-link.active {
+      color: #38bdf8;
+    }
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Toast */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-hidden {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media print {
+      header, footer, #mobile-menu, #toast, #bg-3d-canvas, #scroll-progress, .ambient-orb, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      section {
+        break-inside: avoid;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#050a18] dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- 3D Interactive WebGL Network Canvas -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Ambient Glow Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-sky-500/40 -top-24 -left-24" aria-hidden="true"></div>
+  <div class="ambient-orb w-[28rem] h-[28rem] bg-indigo-500/35 bottom-0 -right-28" style="animation-delay: -6s;" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-50 bg-gradient-to-r from-brand-600 via-sky-400 to-indigo-500 transition-[width] duration-75" style="width: 0%;"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/75 dark:bg-[#050a18]/75 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-white shrink-0 group">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">LMH</span>
+        <span class="text-sm sm:text-base">La Min Htet</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+        <a href="#about" class="nav-link hover:text-brand-600 dark:hover:text-sky-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-brand-600 dark:hover:text-sky-400 transition-colors">Competencies</a>
+        <a href="#experience" class="nav-link hover:text-brand-600 dark:hover:text-sky-400 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link hover:text-brand-600 dark:hover:text-sky-400 transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link hover:text-brand-600 dark:hover:text-sky-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="motion-toggle" type="button" title="Toggle 3D & Motion Effects" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-500/40 bg-sky-500/10 text-brand-600 dark:text-sky-300 hover:bg-sky-500/20 transition-colors">
+          <span id="motion-dot" class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          3D FX
+        </button>
+        <button id="print-btn" type="button" title="Print or Save as PDF" class="no-print hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+          Print CV
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Competencies</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero / About Section -->
+    <section id="about" class="py-12 sm:py-16">
+      <div class="glass-card tilt-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+          <!-- 3D Floating Portrait with Animated Conic Orbit -->
+          <div class="shrink-0 relative float-slow">
+            <div class="relative p-1.5 rounded-full">
+              <div class="portrait-ring absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#0078d4,#38bdf8,#818cf8,#0078d4)] opacity-90"></div>
+              <div class="relative rounded-full p-1 bg-white dark:bg-slate-950">
+                <img
+                  src="data:image/jpeg;base64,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"
+                  alt="La Min Htet portrait"
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover object-top max-w-full"
+                />
+              </div>
+            </div>
+            <span class="absolute bottom-2.5 right-2.5 flex h-4 w-4" title="Available for System Administrator roles">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 ring-2 ring-white dark:ring-slate-950"></span>
+            </span>
+          </div>
+
+          <div class="flex-1 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Open to System Administrator Roles · Relocatable
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              La Min Htet
+            </h1>
+            <p class="mt-2 text-base sm:text-xl font-bold gradient-text min-h-[1.75rem]">
+              System Engineer — <span id="typed-role">Microsoft 365 &amp; Entra ID</span><span class="cursor-blink" aria-hidden="true"></span>
+            </p>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              System Engineer with hands-on experience administering Microsoft 365, Entra ID, Intune, and hybrid Windows Server (2016/2019) environments. Skilled in Active Directory and Group Policy management, enterprise networking (Ruijie, Ubiquiti, TP-Link), endpoint security, and PowerShell automation. Holds Microsoft Certified: Windows Server Administrator Associate and Security Operations Analyst Associate. Seeking a System Administrator role to keep critical systems secure and highly available. Currently based in Thailand and available to relocate.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 hover:from-brand-700 hover:to-sky-600 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+                Get in Touch
+              </a>
+              <a href="https://www.linkedin.com/in/lamin-htet-542a88235" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4 text-[#0A66C2] dark:text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                LinkedIn
+              </a>
+              <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/40 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Email
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Quick Facts Strip -->
+        <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600/20 to-sky-400/20 text-brand-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0 1 12 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2m4 6h.01M5 20h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Dec 2021 – <span id="hero-end-month">Dec 2026</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Systems &amp; IT Engineering</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-sky-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">4 Verified Credentials</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Microsoft, Oracle &amp; Acronis</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-400/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Pathum Thani, Thailand</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Available to relocate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Competencies Section -->
+    <section id="skills" class="py-10 sm:py-12 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-sky-400">Technical Stack</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Core Competencies</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Hands-on expertise across cloud identity, Windows infrastructure, networking, and automation.</p>
+        </div>
+        <div id="skill-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter competencies">
+          <button type="button" data-filter="all" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-600 to-sky-500 text-white shadow-md shadow-sky-500/20 transition-all">All (4)</button>
+          <button type="button" data-filter="cloud" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-sky-400/50 transition-all">Cloud &amp; Identity</button>
+          <button type="button" data-filter="infra" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-sky-400/50 transition-all">Infrastructure</button>
+          <button type="button" data-filter="network" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-sky-400/50 transition-all">Networking</button>
+          <button type="button" data-filter="migration" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-sky-400/50 transition-all">Migration &amp; Automation</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Cloud & Identity -->
+        <article data-category="cloud" class="skill-card glass-card tilt-card rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-brand-600 dark:text-sky-400 border border-sky-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 0 0 4 4h9a5 5 0 1 0-.1-9.999 5.002 5.002 0 1 0-9.78 2.096A4.001 4.001 0 0 0 3 15z"/></svg>
+            </span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Cloud &amp; Identity</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Microsoft 365</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Entra ID (Azure AD)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Exchange Online</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">SharePoint Online</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">OneDrive</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Microsoft Teams</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Microsoft Intune</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Defender for Endpoint</span>
+          </div>
+        </article>
+
+        <!-- Infrastructure & Systems -->
+        <article data-category="infra" class="skill-card glass-card tilt-card rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+            </span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Infrastructure &amp; Systems</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Active Directory (AD DS)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Group Policy Management (GPO)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Windows Server 2016 / 2019</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Hyper-V</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Hybrid Environments</span>
+          </div>
+        </article>
+
+        <!-- Networking -->
+        <article data-category="network" class="skill-card glass-card tilt-card rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 0 1 7.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+            </span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Networking</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">SOHO &amp; Enterprise LAN/WLAN</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">TCP/IP</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">DNS &amp; DHCP</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">NPS (RADIUS)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">TP-Link</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Ruijie APs</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Ubiquiti L3 Switches</span>
+          </div>
+        </article>
+
+        <!-- Migration & Automation -->
+        <article data-category="migration" class="skill-card glass-card tilt-card rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+            </span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Migration &amp; Automation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Google Workspace to M365 Migration</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">Tenant-to-Tenant Migration (BitTitan)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">PowerShell Scripting</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-slate-700 dark:text-slate-200">End-User Enablement</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section id="experience" class="py-10 sm:py-12 reveal">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-sky-400">Career Timeline</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Professional Experience</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Progression from on-site networking and campus infrastructure to enterprise Microsoft 365 &amp; hybrid systems engineering.</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-2 sm:before:left-2.5 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-sky-500 before:via-indigo-500/60 before:to-slate-300 dark:before:to-slate-800">
+        <!-- Role 1 -->
+        <article class="relative glass-card tilt-card rounded-2xl p-6 sm:p-7">
+          <span class="absolute -left-[22px] sm:-left-[27px] top-7 w-3.5 h-3.5 rounded-full bg-sky-500 ring-4 ring-sky-500/25"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">System Engineer (Microsoft)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-brand-600 dark:text-sky-300 border border-sky-500/30">Current</span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="https://bimgoc.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-semibold">BIM Group of Companies</a>
+                <span class="mx-1.5 text-slate-400">·</span>
+                Yangon, Myanmar
+              </p>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 px-3 py-1 rounded-lg self-start shrink-0">Jul 1, 2025 – <span id="current-role-end">Dec 31, 2026</span></span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-sky-500">
+            <li>Deploy and configure Microsoft 365 / Office 365 Modern Workplace solutions—Exchange Online, SharePoint Online, OneDrive, Teams, and Microsoft Intune / Endpoint Manager.</li>
+            <li>Execute deployment and migration tasks from Google Workspace to Microsoft 365, and perform tenant-to-tenant migrations using BitTitan.</li>
+            <li>Administer Entra ID (Azure AD) identity management, including implementing Conditional Access policies and supporting hybrid configurations.</li>
+            <li>Administer hybrid environments, Active Directory (AD) on Windows Server 2016, Group Policy (GPO), and Network Policy Server (NPS / RADIUS).</li>
+            <li>Manage Microsoft Defender for Endpoint (MDE) and enforce endpoint security policies via Intune.</li>
+            <li>Develop basic PowerShell scripts to automate routine administrative tasks and streamline deployment processes.</li>
+          </ul>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="relative glass-card tilt-card rounded-2xl p-6 sm:p-7">
+          <span class="absolute -left-[22px] sm:-left-[27px] top-7 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">IT Assistant</h3>
+              <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="https://ami.edu.mm" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-semibold">AMI International School</a>
+                <span class="mx-1.5 text-slate-400">·</span>
+                Yangon, Myanmar
+              </p>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 px-3 py-1 rounded-lg self-start shrink-0">Oct 1, 2023 – May 31, 2025</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-indigo-500">
+            <li>Managed Active Directory and Group Policy (GPO) on Windows Server 2016, overseeing user access control, permissions, and directory security.</li>
+            <li>Administered comprehensive campus network infrastructure, configuring Ruijie access points and Ubiquiti Layer 3 switches to ensure high network availability.</li>
+            <li>Delivered Windows end-user support for faculty and staff, swiftly resolving desktop and peripheral issues.</li>
+            <li>Oversaw facility IT operations, including CCTV network management and routine hardware maintenance.</li>
+          </ul>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="relative glass-card tilt-card rounded-2xl p-6 sm:p-7">
+          <span class="absolute -left-[22px] sm:-left-[27px] top-7 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-slate-400/20"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">IT Engineer</h3>
+              <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="https://mm.linkedin.com/company/best-route-it-solution-and-service" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-semibold">BestRoute IT Solution</a>
+                <span class="mx-1.5 text-slate-400">·</span>
+                Yangon, Myanmar
+              </p>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 px-3 py-1 rounded-lg self-start shrink-0">Dec 1, 2021 – Jul 31, 2023</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-slate-400">
+            <li>Deployed networking solutions for external SOHO and mid-sized clients, configuring TP-Link access points on site to optimize connectivity.</li>
+            <li>Provided client-facing technical support and IT gadget maintenance, troubleshooting Windows OS and desktop application issues for various customers.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certifications & Education Section -->
+    <section id="certifications" class="py-10 sm:py-12 reveal">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-sky-400">Verified Badges</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Certifications &amp; Education</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Click any credential below to verify it directly with the issuing organization.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="https://learn.microsoft.com/api/credentials/share/en-us/LaMinHtet-1661/BBBFBB458A76F8C3?sharingId=E920BF574CDBDFB3" target="_blank" rel="noopener noreferrer" class="group glass-card tilt-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-sky-300 bg-sky-500/15 border border-sky-500/25 px-2.5 py-0.5 rounded-md">Microsoft</span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition-colors">Microsoft Certified: Security Operations Analyst Associate</h3>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-sky-400">
+            Verify Credential
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <a href="https://learn.microsoft.com/api/credentials/share/en-us/LaMinHtet-1661/B0CE5FBCCCBCE1C2?sharingId=E920BF574CDBDFB3" target="_blank" rel="noopener noreferrer" class="group glass-card tilt-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-sky-300 bg-sky-500/15 border border-sky-500/25 px-2.5 py-0.5 rounded-md">Microsoft</span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition-colors">Microsoft Certified: Windows Server Administrator Associate</h3>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-sky-400">
+            Verify Credential
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <a href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=1892052C403EE6AD016A7D22B1A447FE482490D8DDC86009C68532FBE76D69F4" target="_blank" rel="noopener noreferrer" class="group glass-card tilt-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-300 bg-rose-500/15 border border-rose-500/25 px-2.5 py-0.5 rounded-md">Oracle</span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition-colors">Oracle Cloud Infrastructure 2024 Certified Foundations Associate</h3>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-sky-400">
+            Verify Credential
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <a href="https://learn.acronis.com/learn/certificate/09d50db7-f62e-45e0-be75-d6f3ed04af0e" target="_blank" rel="noopener noreferrer" class="group glass-card tilt-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 bg-indigo-500/15 border border-indigo-500/25 px-2.5 py-0.5 rounded-md">Acronis</span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition-colors">BDR Basic Course (Backup &amp; Disaster Recovery)</h3>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-sky-400">
+            Verify Certificate
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- Education Card -->
+      <div class="mt-5 glass-card tilt-card rounded-2xl p-5 sm:p-6 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 0 1 .665 6.479A11.952 11.952 0 0 0 12 20.055a11.952 11.952 0 0 0-6.824-2.998 12.078 12.078 0 0 1 .665-6.479L12 14z"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Education</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Dagon University</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Myanmar Major (First year)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-10 sm:py-14 reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-sky-400">Direct Reach</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Let's Connect</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Looking for a reliable System Administrator or Microsoft 365 / Hybrid Infrastructure Engineer? Reach out directly by email, phone, or LinkedIn.
+            </p>
+
+            <div class="mt-6 space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                  <a href="mailto:lwinminhtt@gmail.com" class="font-semibold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-sky-400 truncate block">lwinminhtt@gmail.com</a>
+                </div>
+                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 shrink-0 transition-colors">Copy</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Phone</div>
+                  <a href="tel:+66943342320" class="font-semibold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-sky-400 block">(+66) 94 334 2320</a>
+                </div>
+                <button id="copy-phone-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 shrink-0 transition-colors">Copy</button>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Location</div>
+                <div class="font-semibold text-slate-900 dark:text-white">Golf City, Khlong Nueng, Khlong Luang District, Pathum Thani, Thailand</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+              <input id="sender-name" type="text" required placeholder="Hiring Manager / Recruiter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow" />
+            </div>
+            <div>
+              <label for="msg-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+              <input id="msg-subject" type="text" required placeholder="System Administrator Opportunity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow" />
+            </div>
+            <div>
+              <label for="msg-body" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="msg-body" rows="3" required placeholder="Hi La Min Htet, we'd love to discuss an open role..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 hover:from-brand-700 hover:to-sky-600 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all">
+              Open in Email App
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-slate-800/70 py-8 mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="copyright-year">2026</span> La Min Htet. Hosted with GitHub Pages.</p>
+      <a href="#top" class="font-medium hover:text-brand-600 dark:hover:text-sky-400 transition-colors">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="toast-hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl transition-all duration-200">
+    Copied to clipboard
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const printBtn = document.getElementById('print-btn');
+      const motionToggle = document.getElementById('motion-toggle');
+      const motionDot = document.getElementById('motion-dot');
+      const scrollProgress = document.getElementById('scroll-progress');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      // Auto-update dynamic dates (end of current month & current year)
+      (function updateDynamicDates() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const monthEnd = new Date(year, now.getMonth() + 1, 0);
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const shortMonth = months[monthEnd.getMonth()];
+        const monthEndStr = shortMonth + ' ' + monthEnd.getDate() + ', ' + year;
+        const monthYearStr = shortMonth + ' ' + year;
+
+        const roleEndEl = document.getElementById('current-role-end');
+        if (roleEndEl) roleEndEl.textContent = monthEndStr;
+
+        const heroEndEl = document.getElementById('hero-end-month');
+        if (heroEndEl) heroEndEl.textContent = monthYearStr;
+
+        const copyrightEl = document.getElementById('copyright-year');
+        if (copyrightEl) copyrightEl.textContent = String(year);
+      })();
+      let motionEnabled = true;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('toast-hidden');
+        toast.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('toast-enter');
+          toast.classList.add('toast-hidden');
+        }, 2400);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(label + ' copied to clipboard'); },
+            function () { fallbackCopy(text, label); }
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast(label + ' copied to clipboard');
+        } catch (err) {
+          showToast('Copy failed — please copy manually');
+        }
+        document.body.removeChild(area);
+      }
+
+      // Theme management (defaults to modern Dark Mode)
+      let update3DTheme = function () {};
+      function applyTheme(isDark) {
+        htmlEl.classList.toggle('dark', isDark);
+        iconSun.classList.toggle('hidden', !isDark);
+        iconMoon.classList.toggle('hidden', isDark);
+        update3DTheme(isDark);
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('lmh_theme');
+      } catch (e) {}
+      applyTheme(savedTheme ? savedTheme === 'dark' : true);
+
+      themeToggle.addEventListener('click', function () {
+        const nextDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem('lmh_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Motion / 3D toggle
+      function applyMotionState(enabled) {
+        motionEnabled = enabled;
+        document.body.classList.toggle('reduce-motion', !enabled);
+        const canvas = document.getElementById('bg-3d-canvas');
+        if (canvas) canvas.style.opacity = enabled ? '1' : '0';
+        motionDot.className = enabled
+          ? 'w-1.5 h-1.5 rounded-full bg-sky-400'
+          : 'w-1.5 h-1.5 rounded-full bg-slate-400';
+      }
+
+      motionToggle.addEventListener('click', function () {
+        applyMotionState(!motionEnabled);
+        showToast(motionEnabled ? '3D & motion effects enabled' : '3D & motion effects paused');
+      });
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('hero-copy-email').addEventListener('click', function () {
+        copyText('lwinminhtt@gmail.com', 'Email');
+      });
+      document.getElementById('copy-email-btn').addEventListener('click', function () {
+        copyText('lwinminhtt@gmail.com', 'Email');
+      });
+      document.getElementById('copy-phone-btn').addEventListener('click', function () {
+        copyText('(+66) 94 334 2320', 'Phone number');
+      });
+
+      // Skill Filter Tabs
+      const filterButtons = document.querySelectorAll('.skill-filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-600 to-sky-500 text-white shadow-md shadow-sky-500/20 transition-all'
+              : 'skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-sky-400/50 transition-all';
+          });
+          skillCards.forEach(function (card) {
+            const match = target === 'all' || card.getAttribute('data-category') === target;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Contact Form -> Mailto Composer
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const subject = document.getElementById('msg-subject').value.trim();
+        const body = document.getElementById('msg-body').value.trim();
+        const fullBody = body + (name ? '\n\n— ' + name : '');
+        const mailtoUrl = 'mailto:lwinminhtt@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(fullBody);
+        window.location.href = mailtoUrl;
+        showToast('Opening your email app...');
+      });
+
+      // Typing Role Animation
+      const typedEl = document.getElementById('typed-role');
+      const phrases = [
+        'Microsoft 365 & Entra ID',
+        'Hybrid Windows Server',
+        'Intune & Endpoint Security',
+        'Enterprise Networking'
+      ];
+      let pIdx = 0;
+      let cIdx = phrases[0].length;
+      let deleting = true;
+
+      function tickTyping() {
+        if (!motionEnabled) {
+          typedEl.textContent = phrases[0];
+          setTimeout(tickTyping, 1200);
+          return;
+        }
+        const current = phrases[pIdx];
+        if (deleting) {
+          cIdx -= 1;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx <= 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tickTyping, 320);
+            return;
+          }
+          setTimeout(tickTyping, 32);
+        } else {
+          cIdx += 1;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx >= current.length) {
+            deleting = true;
+            setTimeout(tickTyping, 2200);
+            return;
+          }
+          setTimeout(tickTyping, 58);
+        }
+      }
+      setTimeout(tickTyping, 2200);
+
+      // 3D Perspective Tilt + Spotlight Glare on Cards
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          if (!motionEnabled) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 6;
+          const rotateX = ((0.5 - (y / rect.height))) * 6;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateZ(4px)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+
+      // Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { obs.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Active Nav + Top Progress Bar
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('header nav .nav-link');
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollProgress.style.width = pct.toFixed(1) + '%';
+
+        let current = 'about';
+        sections.forEach(function (sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 140) {
+            current = sec.id;
+          }
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Three.js Interactive 3D Cloud & Network Topology Background
+      function init3DScene() {
+        if (typeof THREE === 'undefined') return;
+        const canvas = document.getElementById('bg-3d-canvas');
+        if (!canvas) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        } catch (e) {
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 36;
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Central 3D Wireframe Icosahedron (Cloud Infrastructure Core)
+        const coreGeo = new THREE.IcosahedronGeometry(10.5, 1);
+        const coreMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.14
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        coreMesh.position.set(14, 4, -8);
+        group.add(coreMesh);
+
+        // Secondary Floating Torus Ring
+        const ringGeo = new THREE.TorusGeometry(14.5, 0.08, 12, 72);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          transparent: true,
+          opacity: 0.22
+        });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.position.set(14, 4, -8);
+        ringMesh.rotation.x = Math.PI / 3;
+        group.add(ringMesh);
+
+        // Floating Network Nodes (Particles)
+        const nodeCount = 85;
+        const positions = new Float32Array(nodeCount * 3);
+        const velocities = [];
+        for (let i = 0; i < nodeCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 68;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 44;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 28 - 4;
+          velocities.push({
+            x: (Math.random() - 0.5) * 0.015,
+            y: (Math.random() - 0.5) * 0.015
+          });
+        }
+        const particlesGeo = new THREE.BufferGeometry();
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMat = new THREE.PointsMaterial({
+          color: 0x38bdf8,
+          size: 0.34,
+          transparent: true,
+          opacity: 0.65
+        });
+        const particles = new THREE.Points(particlesGeo, particlesMat);
+        group.add(particles);
+
+        // Connecting Network Lines
+        const maxConnections = 130;
+        const linePositions = new Float32Array(maxConnections * 6);
+        const linesGeo = new THREE.BufferGeometry();
+        linesGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+        const linesMat = new THREE.LineBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.14
+        });
+        const linesMesh = new THREE.LineSegments(linesGeo, linesMat);
+        group.add(linesMesh);
+
+        update3DTheme = function (isDark) {
+          coreMat.color.setHex(isDark ? 0x38bdf8 : 0x0078d4);
+          coreMat.opacity = isDark ? 0.14 : 0.12;
+          ringMat.color.setHex(isDark ? 0x818cf8 : 0x4f46e5);
+          ringMat.opacity = isDark ? 0.22 : 0.15;
+          particlesMat.color.setHex(isDark ? 0x38bdf8 : 0x0284c7);
+          particlesMat.opacity = isDark ? 0.68 : 0.45;
+          linesMat.color.setHex(isDark ? 0x38bdf8 : 0x0284c7);
+          linesMat.opacity = isDark ? 0.14 : 0.1;
+        };
+        update3DTheme(htmlEl.classList.contains('dark'));
+
+        let mouseX = 0;
+        let mouseY = 0;
+        window.addEventListener('mousemove', function (e) {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let rafId = null;
+        function animate() {
+          rafId = requestAnimationFrame(animate);
+          if (!motionEnabled) return;
+
+          coreMesh.rotation.y += 0.0022;
+          coreMesh.rotation.x += 0.0011;
+          ringMesh.rotation.z -= 0.0018;
+
+          // Gentle parallax tilt toward mouse
+          group.rotation.y += (mouseX * 0.14 - group.rotation.y) * 0.03;
+          group.rotation.x += (mouseY * 0.09 - group.rotation.x) * 0.03;
+
+          // Drift network nodes and update connecting lines
+          const posArr = particlesGeo.attributes.position.array;
+          for (let i = 0; i < nodeCount; i++) {
+            posArr[i * 3] += velocities[i].x;
+            posArr[i * 3 + 1] += velocities[i].y;
+            if (posArr[i * 3] > 34 || posArr[i * 3] < -34) velocities[i].x *= -1;
+            if (posArr[i * 3 + 1] > 22 || posArr[i * 3 + 1] < -22) velocities[i].y *= -1;
+          }
+          particlesGeo.attributes.position.needsUpdate = true;
+
+          let seg = 0;
+          const lArr = linesGeo.attributes.position.array;
+          for (let i = 0; i < nodeCount && seg < maxConnections; i++) {
+            for (let j = i + 1; j < nodeCount && seg < maxConnections; j++) {
+              const dx = posArr[i * 3] - posArr[j * 3];
+              const dy = posArr[i * 3 + 1] - posArr[j * 3 + 1];
+              const dz = posArr[i * 3 + 2] - posArr[j * 3 + 2];
+              if (dx * dx + dy * dy + dz * dz < 68) {
+                lArr[seg * 6] = posArr[i * 3];
+                lArr[seg * 6 + 1] = posArr[i * 3 + 1];
+                lArr[seg * 6 + 2] = posArr[i * 3 + 2];
+                lArr[seg * 6 + 3] = posArr[j * 3];
+                lArr[seg * 6 + 4] = posArr[j * 3 + 1];
+                lArr[seg * 6 + 5] = posArr[j * 3 + 2];
+                seg++;
+              }
+            }
+          }
+          linesGeo.setDrawRange(0, seg * 2);
+          linesGeo.attributes.position.needsUpdate = true;
+
+          renderer.render(scene, camera);
+        }
+        if (rafId) cancelAnimationFrame(rafId);
+        animate();
+      }
+
+      window.addEventListener('load', init3DScene);
+    })();
+  </script>
+</body>
+</html>
