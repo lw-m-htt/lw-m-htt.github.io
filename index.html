@@ -365,7 +365,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0 1 12 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2m4 6h.01M5 20h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
             </div>
             <div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white">Dec 2021 – <span id="hero-end-month">Dec 2026</span></div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Dec 2021 – <span id="hero-end-month">Dec 31, 2026</span></div>
               <div class="text-xs text-slate-500 dark:text-slate-400">Systems &amp; IT Engineering</div>
             </div>
           </div>
@@ -507,7 +507,7 @@
                 Yangon, Myanmar
               </p>
             </div>
-            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 px-3 py-1 rounded-lg self-start shrink-0">Jul 1, 2025 – <span id="current-role-end">Dec 31, 2026</span></span>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 px-3 py-1 rounded-lg self-start shrink-0">Jul 1, 2025 – <span id="current-role-end">Nov 30, 2026</span></span>
           </div>
           <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-sky-500">
             <li>Deploy and configure Microsoft 365 / Office 365 Modern Workplace solutions—Exchange Online, SharePoint Online, OneDrive, Teams, and Microsoft Intune / Endpoint Manager.</li>
@@ -714,24 +714,24 @@
       const toast = document.getElementById('toast');
       let toastTimer = null;
 
-      // Auto-update dynamic dates (end of current month & current year)
+      // Auto-update dynamic dates (end of previous month & current year)
       (function updateDynamicDates() {
         const now = new Date();
-        const year = now.getFullYear();
-        const monthEnd = new Date(year, now.getMonth() + 1, 0);
+        const currentYear = now.getFullYear();
+        const prevMonthEnd = new Date(currentYear, now.getMonth(), 0);
+        const currMonthEnd = new Date(currentYear, now.getMonth() + 1, 0);
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const shortMonth = months[monthEnd.getMonth()];
-        const monthEndStr = shortMonth + ' ' + monthEnd.getDate() + ', ' + year;
-        const monthYearStr = shortMonth + ' ' + year;
+        const prevMonthEndStr = months[prevMonthEnd.getMonth()] + ' ' + prevMonthEnd.getDate() + ', ' + prevMonthEnd.getFullYear();
+        const currMonthEndStr = months[currMonthEnd.getMonth()] + ' ' + currMonthEnd.getDate() + ', ' + currMonthEnd.getFullYear();
 
         const roleEndEl = document.getElementById('current-role-end');
-        if (roleEndEl) roleEndEl.textContent = monthEndStr;
+        if (roleEndEl) roleEndEl.textContent = prevMonthEndStr;
 
         const heroEndEl = document.getElementById('hero-end-month');
-        if (heroEndEl) heroEndEl.textContent = monthYearStr;
+        if (heroEndEl) heroEndEl.textContent = currMonthEndStr;
 
         const copyrightEl = document.getElementById('copyright-year');
-        if (copyrightEl) copyrightEl.textContent = String(year);
+        if (copyrightEl) copyrightEl.textContent = String(currentYear);
       })();
       let motionEnabled = true;
 
